@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportar Incidencia</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <style>
+        /* Estilo para el contenedor del mapa */
+        #map {
+            height: 300px; /* Ajusta la altura del mapa */
+            width: 100%;
+            border-radius: 8px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-content">
+        <h1>Reportar una Incidencia</h1>
+        <p>Utiliza este formulario para reportar inundaciones, deslizamientos u otras amenazas.</p>
+
+        <form id="report-form">
+            <div class="form-group">
+                <label for="threat-type">Tipo de Amenaza</label>
+                <select id="threat-type" required>
+                    <option value="">Selecciona...</option>
+                    <option value="inundacion">Inundación</option>
+                    <option value="deslizamiento">Deslizamiento</option>
+                    <option value="otro">Otro</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="description">Descripción</label>
+                <textarea id="description" rows="4" placeholder="Describe brevemente la situación" required></textarea>
+            </div>
+            
+            <div id="map"></div>
+
+            <div class="form-group">
+                <label for="location">Ubicación</label>
+                <input type="text" id="location" placeholder="Obteniendo ubicación..." readonly required>
+                <button type="button" id="get-location-btn"><i class="fas fa-map-marker-alt"></i> Obtener mi Ubicación</button>
+            </div>
+            <button type="submit" class="submit-btn">Enviar Reporte</button>
+        </form>
+
+        <div class="chatbot-container">
+            <div class="chatbot-header">
+                <h3>Asistente de Reportes</h3>
+            </div>
+            <div id="chatbot-messages" class="chatbot-messages">
+                <p class="bot-message">Hola, estoy aquí para ayudarte. ¿Qué necesitas reportar?</p>
+            </div>
+            <input type="text" id="user-input" placeholder="Escribe un mensaje...">
+            <button id="send-btn"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="menu.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>Inicio</span>
+        </a>
+        <a href="trivia.html" class="nav-item">
+            <i class="fas fa-brain"></i>
+            <span>Juegos</span>
+        </a>
+        <a href="reportes.html" class="nav-item active">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Reportes</span>
+        </a>
+    </nav>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

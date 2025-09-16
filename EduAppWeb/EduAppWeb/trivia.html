@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juegos de Trivia - Multiamenazas</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="trivia-container">
+        <h1>Pon a prueba tus conocimientos</h1>
+        <div id="quiz-screen">
+            <h2 id="question-text"></h2>
+            <div id="options-container" class="options-container">
+                </div>
+            <p id="feedback"></p>
+            <button id="next-btn" class="hidden">Siguiente</button>
+        </div>
+        
+        <div id="result-screen" class="hidden">
+            <h2>¡Trivia completada!</h2>
+            <p>Has ganado <span id="score">0</span> puntos.</p>
+            <button onclick="location.reload()">Jugar de nuevo</button>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="menu.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>Inicio</span>
+        </a>
+        <a href="trivia.html" class="nav-item active">
+            <i class="fas fa-brain"></i>
+            <span>Juegos</span>
+        </a>
+        <a href="reportes.html" class="nav-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Reportes</span>
+        </a>
+    </nav>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
